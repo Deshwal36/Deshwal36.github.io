@@ -1,48 +1,54 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
 import Navbar from "../components/Navbar";
+import { profile } from "../data/content";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-  weight: ["400", "500"],
-});
-
 export const metadata: Metadata = {
-  title: "Shivam Deshwal — Senior Software Engineer",
-  description:
-    "Senior Software Engineer with 7+ years of experience in designing and building scalable backend systems and distributed services across financial, telecom, and retail supply chain domains.",
-  openGraph: {
-    title: "Shivam Deshwal — Senior Software Engineer",
-    description:
-      "Senior Software Engineer specialising in distributed systems, microservices, and high-throughput Java platforms.",
-    url: "https://deshwal36.github.io",
-    siteName: "Shivam Deshwal",
-    locale: "en_IN",
-    type: "website",
+  metadataBase: new URL(profile.site),
+  title: {
+    default: `${profile.name} | ${profile.role}`,
+    template: `%s | ${profile.name}`,
   },
+  description: profile.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: `${profile.name} | ${profile.role}`,
+    description: profile.description,
+    url: "/",
+    siteName: profile.name,
+    type: "website",
+    images: [
+      {
+        url: "/social-preview.png",
+        width: 1200,
+        height: 630,
+        alt: `${profile.name}, ${profile.role}`,
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image" },
 };
+
+const initializeTheme = `try{const theme=localStorage.getItem("portfolio-color-theme");if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="bg-background text-text font-sans antialiased">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
+      </head>
+      <body>
         <Navbar />
         {children}
+        <footer className="site-footer">
+          <div className="shell footer-inner">
+            <a href="/">{profile.name}</a>
+            <a href={profile.github}>GitHub</a>
+          </div>
+        </footer>
+        <script async src="/portfolio.js" />
       </body>
     </html>
   );

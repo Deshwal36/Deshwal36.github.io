@@ -1,140 +1,96 @@
 export const profile = {
   name: "Shivam Deshwal",
-  role: "Senior Software Engineer",
-  tagline: "Building scalable backend systems at Walmart Global Tech",
-  bio: "Senior Software Engineer with 7+ years of experience in designing and building scalable backend systems and distributed services across financial, telecom, and retail supply chain domains.",
+  role: "Senior Backend Engineer",
   location: "Noida, India",
   email: "shivam.deshwal36@gmail.com",
   github: "https://github.com/Deshwal36",
   linkedin: "https://www.linkedin.com/in/shivam-deshwal-ba9a6bb6/",
-  avatar: "/Deshwal.jpg",
+  resume: "/Shivam_Deshwal_Resume.pdf",
+  site: "https://deshwal36.github.io",
+  description:
+    "Shivam Deshwal is a Senior Backend Engineer building Java and Spring Boot services, event-driven platforms, and reliable production systems.",
 };
 
 export const experience = [
   {
     company: "Walmart Global Tech",
     role: "Senior Software Engineer",
-    period: "Dec 2025 — Present",
-    location: "Noida, India",
+    period: "Dec 2025 – Jul 2026",
     description:
-      "Developing backend services supporting large-scale supply chain and warehouse operations. Contributing to distributed systems for order orchestration and fulfillment workflows.",
-    highlights: [
-      "Developing backend services supporting large-scale supply chain and warehouse operations",
-      "Contributing to distributed systems for order orchestration and fulfillment workflows",
-      "Collaborating with cross-functional teams to enhance reliability and scalability of microservices",
-    ],
-    tech: ["Java", "Spring Boot", "Kafka", "Microservices", "REST APIs"],
+      "Enhanced Java services for warehouse execution, inventory movement and fulfillment. Investigated production incidents, integration issues and deployment failures across distributed services.",
   },
   {
     company: "Publicis Sapient",
-    role: "Senior Associate",
-    period: "Nov 2023 — Dec 2025",
-    location: "India",
+    role: "Senior Associate Technology",
+    period: "Nov 2023 – Dec 2025",
     description:
-      "Led modernization of Blu Label Telecoms (BLT) by migrating core systems from legacy AEON to BluSky, building scalable REST APIs and microservices-based platforms.",
-    highlights: [
-      "Migrated core systems from legacy AEON to BluSky, building scalable REST APIs processing 150k+ transactions/day with Java, Spring Boot, and Redis",
-      "Designed and implemented a microservices-based invoicing & credit-note platform handling 100k+ monthly transactions, achieving 99.9% reconciliation accuracy",
-      "Reduced manual interventions by 40% through automated reconciliation workflows",
-      "Architected a high-availability asynchronous Scheduler service using batch and parallel processing, cutting archival job time by ~60%",
-    ],
-    tech: ["Java", "Spring Boot", "Redis", "REST APIs", "Microservices"],
+      "Built invoicing and credit-note services for a telecom platform modernization. Designed asynchronous scheduling and transaction archival workflows, and optimized database queries.",
   },
   {
-    company: "Mtree",
+    company: "Mtree Software",
     role: "Senior Software Engineer",
-    period: "Feb 2022 — Aug 2023",
-    location: "India",
+    period: "Feb 2022 – Aug 2023",
     description:
-      "Designed and scaled backend components for the NEXT platform, enabling 1,000+ restaurants to improve staffing workflows and operational efficiency.",
-    highlights: [
-      "Designed and scaled backend components for NEXT platform, enabling 1,000+ restaurants to improve staffing workflows, increasing shift allocation accuracy by 20%",
-      "Engineered a shift scheduling engine handling 10k+ weekly transactions, improving crew utilization and stability",
-      "Built a proxy-user framework reducing onboarding time by 50%, leading to faster adoption across 50+ client accounts",
-      "Automated 60% of operational tasks with Rundeck, cutting manual work by 40+ hours/month and lowering support ticket volumes",
-    ],
-    tech: ["Java", "Spring Boot", "Rundeck", "REST APIs", "Microservices"],
+      "Built workforce scheduling services, improved customer onboarding through a proxy-user framework, and automated recurring operational work with Rundeck.",
   },
   {
     company: "Tata Consultancy Services",
-    role: "System Engineer",
-    period: "Dec 2018 — Feb 2022",
-    location: "India",
+    role: "Systems Engineer",
+    period: "Dec 2018 – Feb 2022",
     description:
-      "Designed real-time trade management and settlement modules in TCS BaNCS for large-scale financial systems.",
-    highlights: [
-      "Designed real-time trade management and settlement modules in TCS BaNCS for large-scale financial systems",
-      "Built robust backend services in Java, J2EE, and Spring to handle business validations and seamless data integration",
-    ],
-    tech: ["Java", "J2EE", "Spring", "SQL", "Agile"],
+      "Developed Java and Spring services for trade processing and settlement, including business validation and enterprise integrations. Supported production incidents and releases.",
   },
 ];
 
-export const skills = [
+export const expertise = [
   {
-    category: "Languages",
-    items: ["Java", "TypeScript", "SQL", "Bash"],
+    title: "Java & backend engineering",
+    description:
+      "Java, Spring Boot, REST APIs, business validation and integration services.",
   },
   {
-    category: "Frameworks",
-    items: ["Spring Boot", "Spring MVC", "J2EE", "Hibernate"],
+    title: "Distributed systems",
+    description:
+      "Service boundaries, communication trade-offs, consistency and resilience.",
   },
   {
-    category: "Messaging & Streaming",
-    items: ["Apache Kafka", "Redis"],
+    title: "Event-driven architecture",
+    description:
+      "Kafka, asynchronous processing, idempotency, retries and dead-letter queues.",
   },
   {
-    category: "Cloud & DevOps",
-    items: ["AWS", "Azure", "Docker", "Kubernetes (EKS)", "CI/CD"],
+    title: "Database engineering",
+    description:
+      "SQL query tuning, hash partitioning, Redis caching and reconciliation.",
   },
   {
-    category: "Architecture",
-    items: ["Microservices", "REST APIs", "Event-Driven", "Distributed Systems"],
+    title: "Cloud & infrastructure",
+    description:
+      "Azure SQL, Docker, Kubernetes, Jenkins and release workflows.",
   },
   {
-    category: "Databases",
-    items: ["MySQL", "PostgreSQL", "Redis", "Oracle"],
+    title: "Production reliability",
+    description:
+      "Dynatrace, incident investigation, root-cause analysis and release stabilization.",
   },
   {
-    category: "Tools & Monitoring",
-    items: ["Git", "JIRA", "Dynatrace", "Rundeck", "Maven", "Gradle"],
-  },
-];
-
-export const education = [
-  {
-    degree: "Bachelor of Technology (B.Tech)",
-    field: "Computer Science",
-    institution: "JSSATE, Noida",
-    period: "Jun 2014 — Jun 2018",
-    score: "Percentage: 70%",
+    title: "AI-assisted engineering",
+    description:
+      "Codex and Claude Code for investigation, implementation planning and code review.",
   },
 ];
 
 export const projects = [
   {
-    title: "Compiler Design | C Semantic Phase",
-    date: "May 2016",
+    title: "Algocorn3r",
     description:
-      "Enhanced a C compiler by implementing parse tree construction and symbol table generation using formal grammar rules.",
+      "Algorithm implementations and competitive programming exercises in Java and C++.",
+    href: "https://github.com/Deshwal36/Algocorn3r",
   },
   {
-    title: "Multi-Robot Pathfinding System",
-    date: "Jun 2017",
+    title: "LeetCodeSolutions",
     description:
-      "Developed a system for shortest path optimization using Dijkstra's and Convex Hull algorithms; applied advanced data structures and algorithmic analysis.",
-  },
-];
-
-export const achievements = [
-  {
-    title: "TCS Hackathon",
-    year: "2019",
-    org: "TCS",
-  },
-  {
-    title: "Badminton State Winner",
-    year: "2018",
-    org: "Uttar Pradesh",
+      "A public collection of Java solutions written while practicing data structures and algorithms.",
+    href: "https://github.com/Deshwal36/LeetCodeSolutions",
   },
 ];

@@ -1,100 +1,60 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import { profile } from "../data/content";
 
-const navLinks = [
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
-];
+const navigation = [
+  ["Work", "/#work"],
+  ["Experience", "/#experience"],
+  ["About", "/#about"],
+  ["Contact", "/#contact"],
+] as const;
+
+function NavigationLinks() {
+  return navigation.map(([label, href]) => (
+    <li key={href}>
+      <a href={href}>{label}</a>
+    </li>
+  ));
+}
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-background/80 backdrop-blur-md border-b border-border shadow-lg shadow-black/20"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="max-w-5xl mx-auto flex items-center justify-between px-6 py-4">
-        {/* Logo */}
-        <a
-          href="#"
-          className="font-mono text-accent text-sm font-semibold tracking-wider hover:text-accent/80 transition-colors"
-        >
-          {`<${profile.name.split(" ")[0]} />`}
+    <header className="site-header">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <div className="shell header-inner">
+        <a className="wordmark" href="/">
+          <span className="monogram" aria-hidden="true">
+            SD
+          </span>
+          <span>{profile.name}</span>
         </a>
-
-        {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-6">
-          {navLinks.map((link) => (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                className="text-muted text-sm font-medium hover:text-accent transition-colors relative group"
-              >
-                {link.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-px bg-accent transition-all group-hover:w-full" />
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden flex flex-col gap-1.5 p-2"
-          aria-label="Toggle menu"
-        >
-          <span
-            className={`w-5 h-0.5 bg-accent transition-all ${
-              mobileOpen ? "rotate-45 translate-y-2" : ""
-            }`}
-          />
-          <span
-            className={`w-5 h-0.5 bg-accent transition-all ${
-              mobileOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`w-5 h-0.5 bg-accent transition-all ${
-              mobileOpen ? "-rotate-45 -translate-y-2" : ""
-            }`}
-          />
-        </button>
-      </nav>
-
-      {/* Mobile menu */}
-      <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${
-          mobileOpen ? "max-h-96 border-b border-border" : "max-h-0"
-        } bg-background/95 backdrop-blur-md`}
-      >
-        <ul className="flex flex-col gap-4 px-6 py-6">
-          {navLinks.map((link) => (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="text-muted text-sm font-medium hover:text-accent transition-colors"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <nav className="desktop-navigation" aria-label="Primary">
+          <ul>
+            <NavigationLinks />
+          </ul>
+        </nav>
+        <div className="header-actions">
+          <details className="mobile-navigation" data-mobile-navigation>
+            <summary>Menu</summary>
+            <nav aria-label="Primary mobile">
+              <ul>
+                <NavigationLinks />
+              </ul>
+            </nav>
+          </details>
+          <label className="theme-control" data-theme-control hidden>
+            <span className="visually-hidden">Color theme</span>
+            <select
+              defaultValue="system"
+              aria-label="Color theme"
+              data-theme-picker
+            >
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+        </div>
       </div>
     </header>
   );
