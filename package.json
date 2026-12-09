@@ -7,21 +7,26 @@
     "build": "next build --webpack",
     "start": "node scripts/serve.mjs",
     "lint": "eslint .",
-    "format": "prettier --write \"app/**/*.{css,ts,tsx}\" \"components/**/*.tsx\" \"data/**/*.ts\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"public/*.js\" \"*.mjs\" \"*.ts\" \"package.json\" \"tsconfig.json\" \"README.md\" \".github/workflows/*.yml\"",
-    "format:check": "prettier --check \"app/**/*.{css,ts,tsx}\" \"components/**/*.tsx\" \"data/**/*.ts\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"public/*.js\" \"*.mjs\" \"*.ts\" \"package.json\" \"tsconfig.json\" \"README.md\" \".github/workflows/*.yml\"",
+    "format": "prettier --no-error-on-unmatched-pattern --write \"app/**/*.{css,ts,tsx}\" \"components/**/*.tsx\" \"data/**/*.ts\" \"lib/**/*.ts\" \"content/**/*.md\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"public/*.js\" \"*.mjs\" \"*.ts\" \"package.json\" \"tsconfig.json\" \"README.md\" \".github/workflows/*.yml\"",
+    "format:check": "prettier --no-error-on-unmatched-pattern --check \"app/**/*.{css,ts,tsx}\" \"components/**/*.tsx\" \"data/**/*.ts\" \"lib/**/*.ts\" \"content/**/*.md\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"public/*.js\" \"*.mjs\" \"*.ts\" \"package.json\" \"tsconfig.json\" \"README.md\" \".github/workflows/*.yml\"",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "playwright test"
   },
   "dependencies": {
+    "highlight.js": "^11.12.0",
+    "markdown-it": "^15.0.3",
     "next": "^16.5.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@next/eslint-plugin-next": "^16.5.0",
     "@playwright/test": "^1.65.2",
+    "@types/markdown-it": "^14.2.0",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

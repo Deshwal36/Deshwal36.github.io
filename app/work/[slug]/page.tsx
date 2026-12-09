@@ -6,6 +6,9 @@ import {
   caseStudySections,
 } from "../../../data/case-studies";
 
+import { ArticleList } from "../../../components/ArticleList";
+import { getArticles } from "../../../lib/blog";
+
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -37,6 +40,9 @@ export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
   const study = caseStudies.find((entry) => entry.slug === slug);
   if (!study) notFound();
+  const articles = getArticles().filter((article) =>
+    article.caseStudies.includes(slug),
+  );
 
   return (
     <main className="shell article-shell" id="main-content" tabIndex={-1}>
@@ -77,6 +83,15 @@ export default async function CaseStudyPage({ params }: Props) {
                 )}
               </section>
             ))}
+            {articles.length > 0 && (
+              <section
+                className="blog-related"
+                aria-labelledby="related-writing"
+              >
+                <h2 id="related-writing">Related writing</h2>
+                <ArticleList articles={articles} />
+              </section>
+            )}
           </div>
         </div>
       </article>

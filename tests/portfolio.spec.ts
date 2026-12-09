@@ -6,6 +6,7 @@ import {
   caseStudySections,
 } from "../data/case-studies";
 import { profile } from "../data/content";
+import { siteUrl } from "../lib/site-url";
 
 test("local links, anchors and exported metadata resolve", async ({
   page,
@@ -32,12 +33,10 @@ test("local links, anchors and exported metadata resolve", async ({
   expect(sitemap.ok()).toBeTruthy();
   const sitemapText = await sitemap.text();
   for (const study of caseStudies) {
-    expect(sitemapText).toContain(
-      `${profile.site}${caseStudyPath(study.slug)}`,
-    );
+    expect(sitemapText).toContain(`${siteUrl}${caseStudyPath(study.slug)}`);
   }
   expect(await (await request.get("/robots.txt")).text()).toContain(
-    `${profile.site}/sitemap.xml`,
+    `${siteUrl}/sitemap.xml`,
   );
 
   const pdf = await request.get(profile.resume);
@@ -58,7 +57,7 @@ test("each case study opens directly with its full article and canonical URL", a
     ).toBeVisible();
     await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
       "href",
-      `${profile.site}${path}`,
+      `${siteUrl}${path}`,
     );
     for (const [, title] of caseStudySections) {
       await expect(
@@ -127,7 +126,7 @@ test("core content and navigation are available without JavaScript", async ({
   browser,
 }, testInfo) => {
   const context = await browser.newContext({
-    baseURL: "http://127.0.0.1:4173",
+    baseURL: test.info().project.use.baseURL,
     javaScriptEnabled: false,
     viewport: {
       width: testInfo.project.name === "mobile" ? 320 : 1440,

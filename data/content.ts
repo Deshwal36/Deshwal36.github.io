@@ -6,7 +6,6 @@ export const profile = {
   github: "https://github.com/Deshwal36",
   linkedin: "https://www.linkedin.com/in/shivam-deshwal-ba9a6bb6/",
   resume: "/Shivam_Deshwal_Resume.pdf",
-  site: "https://deshwal36.github.io",
   description:
     "Shivam Deshwal is a Senior Backend Engineer building Java and Spring Boot services, event-driven platforms, and reliable production systems.",
 };

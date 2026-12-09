@@ -39,3 +39,46 @@ if (mobileNavigation instanceof HTMLDetailsElement) {
     }
   });
 }
+
+for (const example of document.querySelectorAll("[data-code-example]")) {
+  const code = example.querySelector("pre > code");
+  const toolbar = example.querySelector(".code-toolbar");
+  if (!code || !toolbar || !navigator.clipboard?.writeText) continue;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Copy code";
+  const status = document.createElement("span");
+  status.className = "code-copy-status";
+  status.setAttribute("role", "status");
+  button.addEventListener("click", async () => {
+    status.textContent = "";
+    try {
+      // The Markdown renderer adds a final newline when the fence omits one.
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = "Copied";
+    } catch {
+      status.textContent = "Copy failed. Select the code to copy it.";
+    }
+  });
+  toolbar.append(status, button);
+}
+
+const archive = document.querySelector("[data-blog-archive]");
+const categoryFilter = archive?.querySelector("[data-blog-filter]");
+const categoryPicker = categoryFilter?.querySelector("select");
+const categoryStatus = archive?.querySelector("[data-blog-filter-status]");
+if (categoryPicker && categoryStatus) {
+  categoryFilter.hidden = false;
+  const entries = archive.querySelectorAll("[data-article-category]");
+  categoryPicker.addEventListener("change", () => {
+    let count = 0;
+    for (const entry of entries) {
+      entry.hidden =
+        !!categoryPicker.value &&
+        entry.dataset.articleCategory !== categoryPicker.value;
+      if (!entry.hidden) count++;
+    }
+    categoryStatus.textContent = `${count} matching ${count === 1 ? "article" : "articles"}`;
+  });
+}

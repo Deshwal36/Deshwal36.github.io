@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Navbar from "../components/Navbar";
 import { profile } from "../data/content";
+import { feedPath } from "../lib/blog";
+import { siteUrl } from "../lib/site-url";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(profile.site),
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${profile.name} | ${profile.role}`,
     template: `%s | ${profile.name}`,
   },
   description: profile.description,
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "application/rss+xml": feedPath } },
   openGraph: {
     title: `${profile.name} | ${profile.role}`,
     description: profile.description,

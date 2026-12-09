@@ -2,6 +2,7 @@ import { profile } from "../data/content";
 
 const navigation = [
   ["Work", "/#work"],
+  ["Blog", "/blog/"],
   ["Experience", "/#experience"],
   ["About", "/#about"],
   ["Contact", "/#contact"],

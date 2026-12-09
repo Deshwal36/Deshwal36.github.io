@@ -55,7 +55,10 @@ createServer(async (request, response) => {
   }
 
   response.writeHead(status, {
-    "Content-Type": types[extname(path)] ?? "application/octet-stream",
+    "Content-Type":
+      (path === resolve(root, "feed.xml")
+        ? "application/rss+xml; charset=utf-8"
+        : types[extname(path)]) ?? "application/octet-stream",
     "Content-Length": file.size,
     "X-Content-Type-Options": "nosniff",
   });
