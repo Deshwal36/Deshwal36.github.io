@@ -36,7 +36,7 @@ export default function Hero() {
         </div>
         <figcaption>
           <strong>{profile.location}</strong>
-          <span>Open to international remote and relocation opportunities</span>
+          <span>Open to global opportunities</span>
         </figcaption>
       </figure>
     </section>

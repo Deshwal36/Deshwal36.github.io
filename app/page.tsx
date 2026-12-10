@@ -56,11 +56,6 @@ export default function Home() {
             consider how the team will diagnose a failure when designing a
             change.
           </p>
-          <p>
-            I’m looking for roles with deeper ownership of backend architecture
-            and production engineering, including international remote and
-            relocation opportunities.
-          </p>
         </div>
       </section>
       <Skills />

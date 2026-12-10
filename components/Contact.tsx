@@ -13,7 +13,8 @@ export default function Contact() {
       <div className="contact-content">
         <p>
           Get in touch about Senior Backend Engineer, Lead Engineer or Staff
-          Engineer opportunities.
+          Engineer opportunities. I’m open to international remote work and
+          relocation.
         </p>
         <ul className="contact-links">
           <li>
