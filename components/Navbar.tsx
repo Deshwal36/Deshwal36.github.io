@@ -1,9 +1,12 @@
 import { profile } from "../data/content";
+import { Container, Monogram } from "./Foundations";
 
 const navigation = [
-  ["Work", "/#work"],
-  ["Blog", "/blog/"],
-  ["Experience", "/#experience"],
+  ["Work", "/work/"],
+  ["Projects", "/projects/"],
+  ["Architecture", "/architecture/"],
+  ["Experience", "/experience/"],
+  ["Writing", "/blog/"],
   ["About", "/#about"],
   ["Contact", "/#contact"],
 ] as const;
@@ -18,16 +21,19 @@ function NavigationLinks() {
 
 export default function Navbar() {
   return (
-    <header className="site-header">
+    <header className="site-header" data-site-header>
+      <div
+        className="scroll-progress"
+        aria-hidden="true"
+        data-scroll-progress
+      />
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <div className="shell header-inner">
+      <Container width="wide" className="header-inner">
         <a className="wordmark" href="/">
-          <span className="monogram" aria-hidden="true">
-            SD
-          </span>
-          <span>{profile.name}</span>
+          <Monogram />
+          <span className="wordmark-name">{profile.name}</span>
         </a>
         <nav className="desktop-navigation" aria-label="Primary">
           <ul>
@@ -35,7 +41,7 @@ export default function Navbar() {
           </ul>
         </nav>
         <div className="header-actions">
-          <details className="mobile-navigation" data-mobile-navigation>
+          <details className="mobile-navigation" data-mobile-fallback>
             <summary>Menu</summary>
             <nav aria-label="Primary mobile">
               <ul>
@@ -43,10 +49,19 @@ export default function Navbar() {
               </ul>
             </nav>
           </details>
-          <label className="theme-control" data-theme-control hidden>
+          <button
+            type="button"
+            className="mobile-menu-trigger"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            data-menu-trigger
+          >
+            Menu
+          </button>
+          <label className="theme-control" hidden>
             <span className="visually-hidden">Color theme</span>
             <select
-              defaultValue="system"
+              defaultValue="dark"
               aria-label="Color theme"
               data-theme-picker
             >
@@ -56,7 +71,30 @@ export default function Navbar() {
             </select>
           </label>
         </div>
-      </div>
+      </Container>
+      <dialog
+        id="mobile-menu"
+        className="mobile-menu"
+        aria-label="Site menu"
+        data-mobile-menu
+      >
+        <div className="mobile-menu-bar">
+          <a className="wordmark" href="/">
+            <Monogram />
+            <span className="visually-hidden">{profile.name}</span>
+          </a>
+          <form method="dialog">
+            <button type="submit" autoFocus>
+              Close menu
+            </button>
+          </form>
+        </div>
+        <nav aria-label="Primary mobile">
+          <ul>
+            <NavigationLinks />
+          </ul>
+        </nav>
+      </dialog>
     </header>
   );
 }

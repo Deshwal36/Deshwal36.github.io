@@ -9,6 +9,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...[
       "/",
+      "/work/",
+      "/projects/",
+      "/architecture/",
+      "/experience/",
       blogPath,
       ...caseStudies.map(({ slug }) => caseStudyPath(slug)),
     ].map((path) => ({ url: absoluteUrl(path) })),

@@ -33,3 +33,6 @@ next-env.d.ts
 
 # Private editorial review drafts
 /content/drafts/
+
+# Private release evidence and questions
+/docs/EVIDENCE_REGISTER.md

@@ -1,31 +1,62 @@
-import { experience } from "../data/content";
+import { education, experience, profile } from "../data/content";
+import { Container } from "./Foundations";
 
 export default function Experience() {
   return (
-    <section
-      className="shell page-section section-layout"
-      id="experience"
-      aria-labelledby="experience-title"
-    >
-      <div className="section-heading">
-        <h2 id="experience-title">Experience</h2>
-        <p>
-          Backend engineering across retail, telecom, workforce management and
-          capital markets.
-        </p>
-      </div>
-      <ol className="experience-list">
-        {experience.map((job) => (
-          <li key={job.company}>
-            <div className="experience-title">
-              <h3>{job.company}</h3>
-              <p className="date">{job.period}</p>
+    <>
+      <section
+        className="editorial-section career-section"
+        id="experience"
+        aria-labelledby="experience-title"
+      >
+        <Container width="wide" className="career-layout">
+          <div className="career-heading" data-reveal>
+            <p className="eyebrow">Professional experience</p>
+            <h2 id="experience-title">
+              Building and operating backend systems.
+            </h2>
+            <div className="career-quicklinks">
+              <a className="editorial-link" href="/experience/">
+                View career details <span aria-hidden="true">↗</span>
+              </a>
+              <a className="editorial-link" href={profile.resume} download>
+                Download résumé <span aria-hidden="true">↓</span>
+              </a>
             </div>
-            <p className="job-role">{job.role}</p>
-            <p>{job.description}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
+          </div>
+          <ol className="career-timeline">
+            {experience.map((job) => (
+              <li key={job.company} data-reveal>
+                <p className="career-date">{job.period}</p>
+                <div>
+                  <h3>{job.company}</h3>
+                  <p className="career-role">{job.role}</p>
+                  <p>{job.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+      <section
+        className="editorial-section education-section"
+        id="education"
+        aria-labelledby="education-title"
+      >
+        <Container width="wide" className="career-layout">
+          <div data-reveal>
+            <p className="eyebrow">Academic background</p>
+            <h2 id="education-title">Education</h2>
+          </div>
+          <div className="education-entry" data-reveal>
+            <p>
+              {education.period} · {education.location}
+            </p>
+            <h3>{education.qualification}</h3>
+            <p>{education.institution}</p>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }

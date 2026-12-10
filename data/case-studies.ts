@@ -55,7 +55,7 @@ export const caseStudies: readonly CaseStudy[] = [
       "Billing services for invoice generation, credit notes and reconciliation.",
     sections: {
       problem:
-        "A telecom platform modernization needed invoice and credit-note capabilities that could support transaction volume and keep billing records reconcilable.",
+        "Telecom billing modernization needed to generate invoices and record later credits while keeping the resulting financial records traceable and reconcilable.",
       challenge:
         "Invoices and adjustments need clear service ownership, traceable records and consistent financial state. Retried or repeated operations add risk where they can affect money.",
       responsibility:
@@ -65,9 +65,9 @@ export const caseStudies: readonly CaseStudy[] = [
       tradeoff:
         "Service boundaries can make ownership clearer. They also add coordination where multiple steps affect the same financial outcome. Keep consistency requirements explicit at those boundaries.",
       reliability:
-        "Reconciliation provides a way to detect mismatched billing records as volume grows. Idempotency is a complementary safeguard for operations that can be repeated.",
+        "Billing reconciliation needs to account for both the invoice and later adjustments. The illustrative recovery example below shows how duplicate processing can affect that check.",
       impact:
-        "The platform processed more than 100,000 monthly financial transactions and achieved 99.9% billing reconciliation accuracy.",
+        "The billing platform processed more than 100,000 financial transactions per month. My work covered invoice generation, credit-note handling and reconciliation.",
       lesson:
         "Treat reconciliation as part of the billing workflow. Decide how discrepancies will be detected while defining the records each workflow produces.",
     },
@@ -80,9 +80,9 @@ export const caseStudies: readonly CaseStudy[] = [
       "Archival work moved off the transaction processing path using events and background jobs.",
     sections: {
       problem:
-        "The transaction platform needed to archive records while keeping archival workloads separate from day-to-day processing.",
+        "The telecom transaction platform needed to archive eligible records while continuing to process live transactions.",
       challenge:
-        "Separating the work introduces a time gap between transaction processing and archival. The workflow still needs consistent data and a way to handle delayed or repeated work.",
+        "Once archival moved to the background, completing a transaction and completing its archival became separate milestones. That separation made delayed or repeated work an explicit consistency concern.",
       responsibility:
         "I designed the event-driven archival framework and the separation between transaction and archival workloads.",
       approach:
@@ -90,7 +90,7 @@ export const caseStudies: readonly CaseStudy[] = [
       tradeoff:
         "Asynchronous processing lets work proceed independently, while making progress and recovery separate concerns. Archival can tolerate delay where the transaction path cannot.",
       reliability:
-        "Design around retries and duplicate delivery. Make stalled or failed work visible so a backlog can be investigated without guessing which records were processed.",
+        "The asynchronous handoff makes a delayed archive record an expected intermediate state. The recovery example below illustrates how to distinguish a durable result from work that still needs attention.",
       impact:
         "The framework separated archival workloads from transaction processing on a platform that supported more than 150,000 transactions a day. That figure describes the wider platform.",
       lesson:
@@ -106,7 +106,7 @@ export const caseStudies: readonly CaseStudy[] = [
       "An asynchronous scheduler used batching and parallel execution to shorten archival jobs.",
     sections: {
       problem:
-        "Archival jobs needed to complete faster while remaining background work.",
+        "Archival jobs needed shorter completion times while staying in the background. A configurable scheduler could change batch size and parallel execution independently of the transaction path.",
       challenge:
         "Batch sizing and parallelism affect elapsed time, database load and how much work is tied to each execution attempt.",
       responsibility:
@@ -116,9 +116,8 @@ export const caseStudies: readonly CaseStudy[] = [
       tradeoff:
         "Parallel execution can shorten elapsed time. Increasing concurrency also increases resource contention, so batch size and worker concurrency need to be considered together.",
       reliability:
-        "Evaluate worker throughput alongside the capacity of its dependencies. Failed work needs a recovery path that accounts for partial completion.",
-      impact:
-        "The scheduler reduced archival execution time by approximately 60%.",
+        "A scheduled run can finish some batches before another fails. A recovery design needs to distinguish durable completion from work that can still be retried.",
+      impact: "The configurable, parallel scheduler shortened archival runs.",
       lesson:
         "Measure job completion time and resource use together. More workers help only while the system has capacity for the added work.",
     },
@@ -143,7 +142,7 @@ export const caseStudies: readonly CaseStudy[] = [
       reliability:
         "Validate representative queries and check how data is distributed. Review workloads that cross partitions alongside the queries the change is intended to improve.",
       impact:
-        "The change improved query performance for the affected workload by approximately 35%.",
+        "Hash-based partitioning improved performance for the affected query workload.",
       lesson:
         "Start with measured bottlenecks and let actual access patterns guide the partitioning strategy.",
     },
@@ -168,7 +167,7 @@ export const caseStudies: readonly CaseStudy[] = [
       reliability:
         "Operational workflows benefit from clear inputs and visible execution results. Scheduling changes and operations automation each need a way to investigate failures.",
       impact:
-        "Scheduling services supported more than 1,000 restaurants and processed more than 10,000 weekly scheduling transactions. The onboarding work cut onboarding time by 50%, and operations automation saved more than 40 engineering hours per month.",
+        "Scheduling services supported more than 1,000 restaurants and processed more than 10,000 weekly scheduling transactions. The onboarding work shortened customer onboarding. Rundeck automation was reported to save more than 40 engineering hours per month.",
       lesson:
         "Measure operational effort alongside product throughput. Recurring manual work can become a scaling constraint as the customer base grows.",
     },

@@ -7,7 +7,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/shivam-deshwal-ba9a6bb6/",
   resume: "/Shivam_Deshwal_Resume.pdf",
   description:
-    "Shivam Deshwal is a Senior Backend Engineer building Java and Spring Boot services, event-driven platforms, and reliable production systems.",
+    "Shivam Deshwal is a Senior Backend Engineer building Java and Spring Boot services, Kafka event workflows, and reliable distributed systems.",
 };
 
 export const experience = [
@@ -41,43 +41,67 @@ export const experience = [
   },
 ];
 
+export const education = {
+  qualification: "B.Tech in Computer Science",
+  institution: "JSS Academy of Technical Education",
+  period: "2014–2018",
+  location: "Noida, India",
+};
+
 export const expertise = [
   {
-    title: "Java & backend engineering",
+    title: "Java and backend engineering",
+    tools: ["Java", "Spring Boot", "REST APIs"],
     description:
-      "Java, Spring Boot, REST APIs, business validation and integration services.",
+      "Built Java services for warehouse workflows, financial transactions and trade processing. Used explicit business validation and service boundaries to make responsibilities easier to understand.",
+    study: "retail-supply-chain",
   },
   {
     title: "Distributed systems",
+    tools: ["Microservices", "Consistency", "Resilience"],
     description:
-      "Service boundaries, communication trade-offs, consistency and resilience.",
+      "Contributed to service decomposition and communication decisions on telecom modernization. Traced dependencies across REST and Kafka workflows in retail fulfillment.",
+    study: "invoicing-and-credit-notes",
   },
   {
     title: "Event-driven architecture",
+    tools: ["Kafka", "Asynchronous processing", "Batch jobs"],
     description:
-      "Kafka, asynchronous processing, idempotency, retries and dead-letter queues.",
+      "Designed archival workflows that could run outside the transaction path, with a separate scheduling and recovery model.",
+    study: "event-driven-archival",
   },
   {
     title: "Database engineering",
+    tools: ["SQL", "Hash partitioning", "Redis"],
     description:
-      "SQL query tuning, hash partitioning, Redis caching and reconciliation.",
+      "Used access patterns to guide partitioning and query optimization for a transaction workload, and implemented caching where it fit the read path.",
+    study: "database-performance",
   },
   {
-    title: "Cloud & infrastructure",
+    title: "Cloud and platform engineering",
+    tools: ["Kubernetes", "Docker", "Azure"],
     description:
-      "Azure SQL, Docker, Kubernetes, Jenkins and release workflows.",
+      "Used Kubernetes and GitHub to build configuration-driven reporting that reconciled deployed versions across environments. Investigated deployment failures alongside platform and QA teams.",
   },
   {
     title: "Production reliability",
+    tools: ["Dynatrace", "Metrics", "Tracing"],
     description:
-      "Dynatrace, incident investigation, root-cause analysis and release stabilization.",
+      "Diagnosed production issues using request traces and metrics. Supported release stabilization with engineering, QA and platform teams.",
+  },
+  {
+    title: "Technical ownership and collaboration",
+    tools: ["Design decisions", "QA", "Release support"],
+    description:
+      "Contributed to service decomposition decisions and designed shared backend components. Worked with architects, product owners and QA through verification and production releases.",
   },
   {
     title: "AI-assisted engineering",
+    tools: ["Codex", "Claude Code"],
     description:
-      "Codex and Claude Code for investigation, implementation planning and code review.",
+      "Used AI assistance for code analysis, debugging, implementation planning and test generation in backend engineering work.",
   },
-];
+] as const;
 
 export const projects = [
   {

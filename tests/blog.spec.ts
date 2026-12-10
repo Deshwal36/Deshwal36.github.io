@@ -23,12 +23,12 @@ test("blog is linked both ways and exported with article metadata", async ({
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Primary", exact: true });
   if (await nav.isVisible()) {
-    await nav.getByRole("link", { name: "Blog" }).click();
+    await nav.getByRole("link", { name: "Writing" }).click();
   } else {
-    await page.locator("summary").click();
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
     await page
       .getByRole("navigation", { name: "Primary mobile" })
-      .getByRole("link", { name: "Blog" })
+      .getByRole("link", { name: "Writing" })
       .click();
   }
   await expect(page).toHaveURL(blogPath);

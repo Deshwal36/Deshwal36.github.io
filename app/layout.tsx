@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-const initializeTheme = `try{const theme=localStorage.getItem("portfolio-color-theme");if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch{}`;
+const initializeTheme = `try{const theme=localStorage.getItem("portfolio-color-theme");if(theme==="light"||theme==="dark"||theme==="system")document.documentElement.dataset.theme=theme}catch{}`;
 
 export default function RootLayout({
   children,
@@ -45,9 +45,14 @@ export default function RootLayout({
         <Navbar />
         {children}
         <footer className="site-footer">
-          <div className="shell footer-inner">
+          <div className="shell shell-wide footer-inner">
             <a href="/">{profile.name}</a>
-            <a href={profile.github}>GitHub</a>
+            <p>{profile.location}</p>
+            <nav aria-label="Footer">
+              <a href="/work/">Work</a>
+              <a href="/blog/">Writing</a>
+              <a href={profile.github}>GitHub</a>
+            </nav>
           </div>
         </footer>
         <script async src="/portfolio.js" />

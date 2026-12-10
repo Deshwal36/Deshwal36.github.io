@@ -1,26 +1,28 @@
 import { projects } from "../data/content";
+import { Container } from "./Foundations";
 
 export default function Projects() {
   return (
     <section
-      className="shell page-section section-layout"
+      className="editorial-section independent-projects practice-summary"
       id="projects"
       aria-labelledby="projects-title"
     >
-      <div className="section-heading">
-        <h2 id="projects-title">Public repositories</h2>
-        <p>Personal work in algorithms and data structures.</p>
-      </div>
-      <ul className="project-list">
-        {projects.map((project) => (
-          <li key={project.href}>
-            <h3>
-              <a href={project.href}>{project.title}</a>
-            </h3>
-            <p>{project.description}</p>
-          </li>
-        ))}
-      </ul>
+      <Container width="wide" className="career-layout">
+        <h2 id="projects-title">Open source and coding practice</h2>
+        <div>
+          <ul className="practice-links">
+            {projects.map((project) => (
+              <li key={project.href}>
+                <a href={project.href}>{project.title}</a>
+              </li>
+            ))}
+          </ul>
+          <a className="editorial-link" href="/projects/">
+            View project directory <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </Container>
     </section>
   );
 }
