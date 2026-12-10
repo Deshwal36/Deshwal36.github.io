@@ -219,3 +219,19 @@ test("the introductory mark yields to reduced motion", async ({ page }) => {
     "rgb(241, 243, 247)",
   );
 });
+
+test("theme and navigation initialize after a cached script loads on a second route", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const theme = page.getByRole("combobox", { name: "Color theme" });
+  await expect(theme).toBeVisible();
+  await page.goto("/architecture/");
+  await expect(page.locator('script[src="/portfolio.js"]')).toHaveJSProperty(
+    "defer",
+    true,
+  );
+  await expect(page.locator("html")).toHaveAttribute("data-enhanced-nav", "");
+  await theme.selectOption("light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});

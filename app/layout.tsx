@@ -55,7 +55,7 @@ export default function RootLayout({
             </nav>
           </div>
         </footer>
-        <script async src="/portfolio.js" />
+        <script defer src="/portfolio.js" />
       </body>
     </html>
   );
